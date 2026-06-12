@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Annie ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ======== PALETA GLASSMORPHISM PREMIUM ======== */
+:root {
+  --rosa-claro: #f7d0df;
+  --rosa-medio: #e8b8c9;
+  --rosa-escuro: #d88aa6;
+  --cinza-escuro: #3a3a3a;
+  --cinza-glass: rgba(200, 200, 200, 0.35);
+  --cinza-glass-hover: rgba(220, 220, 220, 0.5);
+  --vidro-borda: rgba(255, 255, 255, 0.4);
+  --vidro-blur: blur(12px);
+}
+
+/* ======== GERAL ======== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--rosa-claro), var(--rosa-medio));
+  color: var(--cinza-escuro);
+  overflow-x: hidden;
+}
+
+/* ======== MENU ======== */
+nav {
+  position: fixed;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  background: var(--cinza-glass);
+  backdrop-filter: var(--vidro-blur);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 10px 0;
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+nav a {
+  color: var(--cinza-escuro);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #000;
+  text-shadow: 0 0 6px rgba(255,255,255,0.4);
+}
+
+/* ======== HEADER ======== */
+header {
+  height: 100vh;
+  background: linear-gradient(120deg, var(--rosa-claro), var(--rosa-medio), var(--rosa-claro));
+  background-size: 300% 300%;
+  animation: bgMove 12s ease infinite;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  padding-top: 40px;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ======== FOTO ======== */
+.foto-principal {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 4px solid var(--vidro-borda);
+  object-fit: cover;
+  backdrop-filter: var(--vidro-blur);
+  box-shadow: 0 0 25px rgba(255,255,255,0.4);
+}
+
+/* ======== TÍTULO ======== */
+header h1 {
+  font-size: 2.7rem;
+  color: var(--rosa-escuro);
+  margin-top: 20px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(216,138,166,0.3);
+}
+
+/* ======== FRASE ======== */
+.frase {
+  font-size: 1.3rem;
+  max-width: 600px;
+  opacity: 0.9;
+  margin-bottom: 18px;
+}
+
+/* ======== SELO ======== */
+.selo {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #5a2a3a;
+  text-shadow: 0 0 6px rgba(255,255,255,0.4);
+}
+
+/* ======== CONTADOR EM CAIXAS (PARADO) ======== */
+.contador-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.contador-box {
+  position: relative;
+  background: var(--cinza-glass);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 14px 20px;
+  min-width: 95px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #5a2a3a;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  backdrop-filter: var(--vidro-blur);
+  overflow: hidden;
+  opacity: 1; /* sempre visível */
+  transform: none; /* sem movimento */
+}
+
+/* BORDA ANIMADA */
+.contador-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 2px;
+  background: linear-gradient(120deg, #ff7aa2, #ffb3d1, #ff7aa2);
+  background-size: 300% 300%;
+  animation: borderMove 4s ease infinite;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* CORAÇÃO PULSANDO */
+.contador-box .heart {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* ======== BOTÃO ======== */
+.botao {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: var(--cinza-glass);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: var(--vidro-blur);
+  color: var(--cinza-escuro);
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.botao:hover {
+  background: var(--cinza-glass-hover);
+  transform: translateY(-3px);
+}
+
+/* ======== ASSINATURA ======== */
+.assinatura {
+  margin-top: 20px;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* ======== SEÇÕES ======== */
+.section {
+  display: none;
+  padding: 55px 20px 50px;
+  max-width: 1000px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======== CARDS ======== */
+.message-box,
+.player,
+.gallery-card {
+  background: var(--cinza-glass);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: var(--vidro-blur);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  padding: 25px;
+}
+
+/* ======== GALERIA ======== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.gallery-card img {
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+}
+
+/* ======== PLAYER ======== */
+.player button {
+  background: var(--cinza-glass);
+  border: 1px solid var(--vidro-borda);
+  color: var(--cinza-escuro);
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-right: 10px;
+}
+
+.player button:hover {
+  background: var(--cinza-glass-hover);
+}
+
+/* ======== ANIMAÇÕES ======== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+  <a onclick="voltarInicio()">Início</a>
+  <a onclick="showSection('momentos')">Momentos</a>
+  <a onclick="showSection('mensagem')">Mensagem</a>
+  <a onclick="showSection('musica')">Playlist</a>
+</nav>
+
+<!-- TELA INICIAL -->
+<header id="inicio">
+  <img src="PHOTO-2026-04-23-20-51-20.jpg" class="foto-principal">
+
+  <h1>Feliz Dia dos Namorados, Annie ❤️</h1>
+
+  <div class="frase">Você é o meu lugar favorito no mundo.</div>
+
+  <div class="selo">💗 Desde 12/07/2025</div>
+
+  <!-- CONTADOR EM CAIXAS -->
+  <div class="contador-wrapper" id="contador"></div>
+
+  <button class="botao" onclick="showSection('momentos')">
+    Entrar na nossa história
+  </button>
+
+  <div class="assinatura">Com amor, Jhonatas.</div>
+</header>
+
+<!-- MOMENTOS -->
+<section id="momentos" class="section">
+  <h2>Nossos Momentos 📸</h2>
+  <p>Aqui estão alguns dos momentos que marcaram a nossa história.</p>
+
+  <div class="gallery">
+    <div class="gallery-card">
+      <img src="PHOTO-2026-02-23-18-11-47.jpg">
+      <p>Esse dia foi especial porque estávamos juntos e tudo parecia simples e perfeito.</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="WhatsApp Image 2026-05-30 at 14.11.01.jpeg">
+      <p>Aqui eu percebi o quanto você faz diferença na minha vida.</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="WhatsApp Image 2026-05-30 at 14.11.10.jpeg">
+      <p>Um daqueles momentos em que eu pensei: “Eu quero isso pra sempre”.</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="WhatsApp Image 2026-05-30 at 14.11.02.jpeg">
+      <p>Mais um capítulo da nossa história que eu nunca vou esquecer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENSAGEM -->
+<section id="mensagem" class="section">
+  <h2>Para Você, Annie 💌</h2>
+
+  <div class="message-box">
+    Annie,<br><br>
+    desde o dia <strong>12 de julho de 2025</strong>, minha vida ganhou um brilho diferente.
+    Foi como se o mundo tivesse ficado mais leve, mais bonito, mais cheio de sentido — tudo porque você entrou nele.<br><br>
+
+    Eu nunca imaginei que alguém pudesse me tocar tão profundamente só com um sorriso, um olhar, um gesto simples.
+    Mas você chegou e, sem esforço nenhum, virou o meu lugar favorito no mundo.<br><br>
+
+    Com você, eu descobri um tipo de paz que eu nem sabia que existia.
+    Descobri que amor não é sobre perfeição, é sobre presença.
+    É sobre sentir que, ao seu lado, tudo se encaixa.
+    É sobre olhar pra você e pensar:
+    <em>“É aqui. É ela.”</em><br><br>
+
+    Você é a minha certeza em dias confusos,
+    meu abraço preferido,
+    meu riso mais sincero,
+    meu motivo de gratidão todos os dias.<br><br>
+
+    Eu te amo de um jeito que não cabe em palavras,
+    mas que transborda no olhar, no toque, no cuidado, no silêncio.<br><br>
+
+    Feliz Dia dos Namorados, Annie.
+    Que esse seja apenas o primeiro de muitos — e que cada um deles seja ainda mais bonito que o anterior.
+  </div>
+</section>
+
+<!-- PLAYLIST -->
+<section id="musica" class="section">
+  <h2>Nossa Playlist 🎵</h2>
+
+  <div class="player">
+    <p>Escolha uma música:</p>
+
+    <button onclick="tocar('01 Roupa Nova - Volta Pra Mim.mp3')"> 💗 Volta Pra Mim 💗 </button>
+    <button onclick="tocar('Seu Jorge ：Felicidade (Lyric Vídeo).mp3')"> 💗 Felicidade 💗 </button>
+    <button onclick="tocar('Tim Maia - Eu Amo Você(MP3_128K).mp3')"> 💗 Eu Amo Você 💗 </button>
+
+    <audio id="audioPlayer" controls style="width:100%; margin-top:15px;">
+      <source src="musica1.mp3" type="audio/mp3">
+    </audio>
+  </div>
+</section>
+
+<script>
+/* ======== NAVEGAÇÃO ======== */
+function showSection(id) {
+  document.querySelector("header").style.display = "none";
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function voltarInicio() {
+  document.querySelector("header").style.display = "flex";
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ======== CONTADOR EM CAIXAS ======== */
+function atualizarContador() {
+  const inicio = new Date("2025-07-12T00:00:00");
+  const agora = new Date();
+
+  let anos = agora.getFullYear() - inicio.getFullYear();
+  let meses = agora.getMonth() - inicio.getMonth();
+  let dias = agora.getDate() - inicio.getDate();
+
+  if (dias < 0) {
+    meses--;
+    dias += new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+  }
+
+  if (meses < 0) {
+    anos--;
+    meses += 12;
+  }
+
+  const diff = agora - inicio;
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diff / (1000 * 60)) % 60);
+  const segundos = Math.floor((diff / 1000) % 60);
+
+  const contador = document.getElementById("contador");
+  contador.innerHTML = `
+    <div class="contador-box"><span class="heart">💗</span>${anos} anos</div>
+    <div class="contador-box"><span class="heart">💗</span>${meses} meses</div>
+    <div class="contador-box"><span class="heart">💗</span>${dias} dias</div>
+    <div class="contador-box"><span class="heart">💗</span>${horas}h</div>
+    <div class="contador-box"><span class="heart">💗</span>${minutos}m</div>
+    <div class="contador-box"><span class="heart">💗</span>${segundos}s</div>
+  `;
+}
+
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+/* ======== PLAYER ======== */
+function tocar(musica) {
+  const player = document.getElementById("audioPlayer");
+  player.src = musica;
+  player.play();
+}
+</script>
+
+</body>
+</html>
